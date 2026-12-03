@@ -1,4 +1,90 @@
-# Windows远程桌面与默认RDP端口修改
+# Windows远程桌面
+
+## Windows家庭版使用RDPWrap实现mstsc
+
+默认情况下家庭版的windows是不支持直接使用mstsc进行远程连接目标主机的，仅支持被远程连接  
+这里使用了https://github.com/stascorp/rdpwrap项目实现windows家庭版的远程连接  
+
+### RDPWrap安装
+1. 下载后并解压运行文件夹内的 `install.bat` 进行安装  
+2. 防火墙和端口设置  
+打开高级安全 Windows Defender 防火墙，添加入站规则，允许 TCP 3389 命名为 Remote Desktop
+3. 运行 `RDPConf.exe` 进行管理  
+Enable Remote Desktop 用于开启或关闭远程服务  
+其他默认保持如下配置即可  
+<img width="401" height="336" alt="屏幕截图 2026-12-03 124657" src="https://github.com/user-attachments/assets/c9987aee-4780-416d-8934-03e7cd4fd8a7" />  
+
+### 修复 RDP Wrapper 停止工作的问题
+
+当 RDP Wrapper 停止工作时，通常是由于系统更新、配置文件损坏或服务未启动导致的。以下是解决该问题的步骤。
+示例问题  
+<pre>
+Service state: stopped
+Listener state: not listening
+</pre>
+
+1. 更新 rdpwrap.ini 配置文件
+
+RDP Wrapper 的版本可能与系统不兼容，需更新配置文件。  
+
+解决方法：  
+下载最新的 rdpwrap.ini 文件：  
+```
+https://github.com/sebaxakerhtc/rdpwrap.ini/raw/master/rdpwrap.ini
+```
+替换原文件： 将下载的 `rdpwrap.ini` 文件复制到 `C:\Program Files\RDP Wrapper\`  确保使用管理员权限  
+
+重启服务：
+```
+net stop termservice
+net start termservice
+```
+
+2. 检查服务状态并启动
+
+如果服务未启动，需手动启用  
+解决方法： 在命令提示符中以管理员身份运行：
+```
+net start termservice
+```
+
+3. 修复缺失的 rdpwrap.dll
+
+如果 Wrapper ver 显示为 N/A，可能是文件丢失或损坏  
+解决方法：  
+从 GitHub 下载最新的 `rdpwrap.dll` 文件  
+替换到 `C:\Program Files\RDP Wrapper\` 目录  
+重启计算机  
+
+4. 修复一连接就断开
+`Win+R` 打开 `services.msc` 重启 `Remote Desktop Services`  
+
+通过以上步骤，RDP Wrapper 应该可以恢复正常工作。如果问题仍未解决，请检查杀毒软件是否阻止相关文件或服务  
+
+### 将 RDP 提升到 60 FPS
+
+打开注册表编辑器：`Win + R` → 输入 `regedit`  
+定位到：
+```
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Terminal Server\WinStations
+```
+新建 `DWORD (32位) 值`：`DWMFRAMEINTERVAL`  
+双击修改 → 选择 十进制 → 输入：  
+15（代表 15ms ≈ 60 FPS）  
+
+### 启用硬件图形加速  
+打开注册表编辑器：`Win + R` → 输入 `gpedit.msc`  
+组策略编辑器 → 计算机配置 → 管理模板 → Windows 组件 → 远程桌面服务 → 远程桌面会话主机 → 远程会话环境  
+启用：`将硬件图形适配器应用于所有远程桌面服务会话`  
+执行：  
+```
+gpupate /force
+```
+重启  
+
+
+
+## Windows远程桌面与默认RDP端口修改
 
 任务描述：将Windows远程桌面默认端口修改为其他端口，防止端口扫描攻击  
 
