@@ -58,7 +58,12 @@ If you find these notes helpful, please give this repository a Star. Every star 
 - [Zhao Tonggang's Home / 赵彤刚的小屋](https://my.heheda.top/)
 
 ### 🔌 API Services / API服务
-- [Han Xiaohan Web API / 韩小韩Web API接口站](https://api.vvhan.com/)
+- [Free API](https://www.free-api.com/)
+
+### AI models & MCP Server
+- [huggingface](https://huggingface.co/models)
+- [Model Context Protocol](https://github.com/modelcontextprotocol)
+- [Official MCP Registry](https://registry.modelcontextprotocol.io/)
 
 ### 🌐 Network Testing / 网络测试
 - [ITDOG](https://www.itdog.cn/)
