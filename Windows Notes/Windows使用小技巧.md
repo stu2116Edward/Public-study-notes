@@ -743,6 +743,50 @@ Get-ExecutionPolicy -Scope CurrentUser
 输出结果为：`RemoteSigned`  
 
 
+### 修改文件夹权限提示“无法枚举容器中的对象，访问被拒绝
+
+问题如下  
+<img width="560" height="270" alt="question _2026-12-30" src="https://github.com/user-attachments/assets/97d2adef-2e29-4e90-ad8f-d9775c3cb085" />
+
+解决方法  
+鼠标右键点击文件夹，选 “属性”，选 “安全”选项卡，选 “高级”  
+<img width="417" height="610" alt="2026-12-30-1" src="https://github.com/user-attachments/assets/3b5ed59b-1419-4b0d-b757-ecce80e44df6" />
+
+点击 “所有者” 右侧的 “更改”  
+<img width="882" height="666" alt="2026-12-30-2" src="https://github.com/user-attachments/assets/fcb6d0aa-b3ad-4841-8607-d512393d01f6" />
+
+输入`everyone`，点击右侧 “检查名称”  
+这里不一定要Everyone也可以使用你当前使用的账户如`Admin`  
+<img width="531" height="339" alt="2026-12-30-3" src="https://github.com/user-attachments/assets/194a26b8-f95b-4630-8d36-42dec53628b2" />
+
+然后点击 “确定”  
+
+所有者”已经显示“Everyone”，勾选 “替换子容器和对象的所有者” 和 “使用可从此对象继承的权限项目替换所有子对象的权限项目”，点击确定  
+<img width="889" height="667" alt="2026-12-30-4" src="https://github.com/user-attachments/assets/fa9871bc-9b73-4569-a871-64a118b7193b" />
+
+Windows安全中心提示，选择 “是”  
+
+右键文件夹选 “属性”，选 “安全” 选项卡，选 “高级”，选择 “添加”  
+<img width="894" height="558" alt="2026-12-30-5" src="https://github.com/user-attachments/assets/9375b917-0a00-442e-8e8d-88d89205bcdb" />
+
+选主体右侧 “选择主体”  
+输入`everyone`，点击右侧 “检查名称”  
+然后点击 “确定”  
+在 “基本权限” 里勾选 “完全控制”，点击 “确定”  
+<img width="1065" height="765" alt="2026-12-30-6" src="https://github.com/user-attachments/assets/bdccf376-9761-4b58-be76-6860340fc63f" />
+
+再次点击 “确定”  
+
+当然获取权限后也可以返回 “安全”选项卡界面使用 “编辑” 选项直接修改  
+<img width="416" height="613" alt="2026-12-30-7" src="https://github.com/user-attachments/assets/966332e0-81bf-46cc-9f53-02ccb85b81de" />  
+<img width="418" height="571" alt="2026-12-30-8" src="https://github.com/user-attachments/assets/733c7961-0ba3-4331-a1f0-485269ffcfb5" />
+
+从安全的角度考虑一般使用当前控制的用户即可如 `Admin`  
+Win+R 输入 `cmd` 即可查看当前所使用的用户  
+<img width="345" height="157" alt="2026-12-30-9" src="https://github.com/user-attachments/assets/24b47ca8-af07-4e25-b786-5af921afaf39" />
+
+
+
 ### Windows优化使用体验
 #### Win11任务栏设置居左
 在Win10以下的版本都是使用的左面任务栏，但是Win11 将开始菜单和图标搬到了任务栏中间，使用的时候多少有些不习惯，如果你也不喜欢开始菜单的位置，可以右键任务栏打开任务栏设置：  
